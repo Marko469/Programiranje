@@ -1,0 +1,59 @@
+#define crvenaLED 12
+  #define zutaLED 11
+  #define zelenaLED 10
+   #define tipkalo1 1
+   #define tipkalo2 2
+bool stanjeTipkala1;
+bool steanjeTipkala2;
+void setup(){
+  Serial.begin(9600);
+  
+  
+  pinMode (crvenaLED, OUTPUT);
+  pinMode (zutaLED, OUTPUT);
+  pinMode (zelenaLED, OUTPUT);
+  pinMode (tipkalo1, INPUT_PULLUP);
+  pinMode (tipkalo2, INPUT_PULLUP);
+  
+  digitalWrite(crvenaLED, LOW);
+  digitalWrite(zutaLED, LOW);
+   igitalWrite(zelenaLED, LOW);
+  
+  Serial.println("---------POČETAK--------");
+  
+  
+  void loop(){
+   
+   stanjeTikala1= digitalRead(tipkalo1);
+    stanjeTikala2= digitalRead(tipkalo2);
+    
+    
+    Serial.print("Tipkalo1:");
+    Serial.print("Tipkalo2:");
+    
+    
+    
+    delay(100)
+      
+      if (stanjeTipkla1 == LOW && stanjeTipkala2 == LOW)   {
+      
+        digitalWrite (zelenaLED, HIGH);
+        digitalWrite (zutaLED, LOW);
+        digitalWrite (crvenaLED, L0W);
+    } else if (stanjeTipkala1 == LOW  || stanjetipkala2 == LOW) {
+      digitalWrite (crvenaLED, LOW);
+      digitalWrite (zutaLED, HIGH);
+      digitalWrite (zelenaLED, LOW);
+      Serial.println("UPOZORENJE");
+    } else {
+      digitalWrite (crvenaLED, HIGH);
+      digitalWrite (zutaLED, LOW);
+      digitalWrite (zelenaLED, LOW);
+      Serial.println("ALARM");
+    }
+    
+    delay(250);
+    
+  }
+      
+      
