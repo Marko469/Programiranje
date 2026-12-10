@@ -1,0 +1,49 @@
+#define tipalo1 2
+#define tipkalo2 3
+#define crvena 11
+#define zuta 10
+#define zelena 9
+
+bool stanjetipkala1;
+bool stanjetipkala2;
+unsigned int vrijeme1 = 250;
+unsigned int vrijeme2 = 150;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(zelena, OUTPUT);
+  pinMode(zuta, OUTPUT);
+  pinMode(crvena, OUTPUT);
+
+  pinMode(tipalo1, INPUT_PULLUP);
+  pinMode(tipkalo2, INPUT_PULLUP);
+}
+
+void loop() {
+  stanjetipkala1 = digitalRead(tipalo1);
+  stanjetipkala2 = digitalRead(tipkalo2);
+
+  if (stanjetipkala1 == LOW){
+
+    for (byte pin = 10; pin <= 12; pin++){
+      Serial.print("Smjer naprijed | aktivni pin: ");
+      Serial.print(pin);
+      digitalWrite(pin, HIGH);
+      delay(vrijeme1);
+      digitalWrite(pin, LOW);
+      
+      for (byte pin2 = 12; pin2 >= 10; pin2--){
+        Serial.print("Smjer naprijed | aktivni pin: ");
+        Serial.print(pin2);
+        digitalWrite(pin2, HIGH);
+        delay(vrijeme1);
+        digitalWrite(pin2, LOW);    
+      }
+    }
+  if (stanjeTipkala2 ==)
+  
+  
+  
+  }
+}
